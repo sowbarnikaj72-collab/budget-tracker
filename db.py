@@ -25,6 +25,44 @@ def add_transaction(date,type_,category,amount,note):
       )
       connection.commit()
       connection.close()
-      
-    
+
+
+def get_transaction():
+      connection=sqlite3.connect('budget.db')
+      cursor=connection.cursor()
+
+      cursor.execute(''' select * from transactions
+      ORDER BY date DESC ''')
+
+      rows=cursor.fetchall()
+      return rows
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 init_db()
+print(get_transaction())
