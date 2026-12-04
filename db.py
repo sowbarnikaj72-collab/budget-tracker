@@ -1,7 +1,8 @@
 import sqlite3
 
+DB = 'budget.db'
 def init_db():
-      connection = sqlite3.connect('budget.db')
+      connection = sqlite3.connect(DB)
       cursor= connection.cursor()
 
       cursor.execute('''CREATE TABLE IF NOT EXISTS transactions(
@@ -18,7 +19,7 @@ def init_db():
 
 
 def add_transaction(date,type_,category,amount,note):      
-      connection=sqlite3.connect('budget.db')   
+      connection=sqlite3.connect(DB)   
       cursor=connection.cursor()   
       cursor.execute(
             "insert into transactions (date,type,category,amount,note) VALUES (?,?,?,?,?)",(date,type_,category,amount,note)
@@ -28,7 +29,7 @@ def add_transaction(date,type_,category,amount,note):
 
 
 def get_transaction():
-      connection=sqlite3.connect('budget.db')
+      connection=sqlite3.connect(DB)
       cursor=connection.cursor()
 
       cursor.execute(''' select * from transactions
@@ -39,7 +40,7 @@ def get_transaction():
       return rows
 
 def delete_transaction(tid):
-      connection=sqlite3.connect('budget.db')
+      connection=sqlite3.connect(DB)
       cursor=connection.cursor()
       cursor.execute(''' DELETE from transactions WHERE id=?''' ,(tid,))
       connection.commit()
