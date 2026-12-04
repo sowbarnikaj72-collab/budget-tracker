@@ -35,8 +35,16 @@ def get_transaction():
       ORDER BY date DESC ''')
 
       rows=cursor.fetchall()
+      connection.close()
       return rows
 
+def delete_transaction(tid):
+      connection=sqlite3.connect('budget.db')
+      cursor=connection.cursor()
+      cursor.execute(''' DELETE from transactions WHERE id=?''' ,(tid,))
+      connection.commit()
+      connection.close()
+      
 
 
 
@@ -65,4 +73,3 @@ def get_transaction():
 
 
 init_db()
-print(get_transaction())
