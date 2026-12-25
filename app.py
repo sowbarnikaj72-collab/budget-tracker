@@ -60,6 +60,6 @@ if not expense_df.empty:
 
 st.header("Income Chart")
 income_df=df[df['type']=="Income"]
-if not expense_df.empty:
+if not income_df.empty:
     figure_in=px.pie(income_df,names="category", values="amount")
     st.plotly_chart(figure_in)
