@@ -42,3 +42,9 @@ with st.sidebar:
     income_col.metric("Income",income)
     expense_col.metric("Expense",expense)
     balance_col.metric("Balance",balance)
+
+    del_id=st.number_input("Delete by ID",min_value=0,step=1)
+    
+    if st.button("Delete"):
+        db.delete_transaction(int(del_id))
+        st.rerun()
