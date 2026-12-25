@@ -1,6 +1,8 @@
 import streamlit as st
 import db
 import pandas as pd
+import plotly.express as px
+
 db.init_db()
 st.title("Personal Budget Tracker")
 
@@ -28,9 +30,8 @@ with st.sidebar:
     if st.button("Add"):
         if amount>0:
             db.add_transaction(str(date),type_,category,amount,note)
-            st.write("Transaction added")
             st.rerun()
-        else: st.error("Amount must be greater that 0")
+        else: st.error("Amount must be greater than 0")
 
     income = df[df["type"] == "Income"]["amount"].sum()
     expense = df[df["type"]=="Expense"]["amount"].sum()
@@ -48,3 +49,17 @@ with st.sidebar:
     if st.button("Delete"):
         db.delete_transaction(int(del_id))
         st.rerun()
+
+
+st.header("Expense Chart")
+expense_df = df[df["type"] == "Expense"]
+if not expense_df.empty:
+    figure_ex=px.pie(expense_df,names="category", values="amount")
+    st.plotly_chart(figure_ex)
+
+
+st.header("Income Chart")
+income_df=df[df['type']=="Income"]
+if not expense_df.empty:
+    figure_in=px.pie(income_df,names="category", values="amount")
+    st.plotly_chart(figure_in)
