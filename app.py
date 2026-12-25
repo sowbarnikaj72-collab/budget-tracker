@@ -31,3 +31,14 @@ with st.sidebar:
             st.write("Transaction added")
             st.rerun()
         else: st.error("Amount must be greater that 0")
+
+    income = df[df["type"] == "Income"]["amount"].sum()
+    expense = df[df["type"]=="Expense"]["amount"].sum()
+
+    balance=income-expense
+
+    income_col, expense_col, balance_col=st.columns(3)
+
+    income_col.metric("Income",income)
+    expense_col.metric("Expense",expense)
+    balance_col.metric("Balance",balance)
