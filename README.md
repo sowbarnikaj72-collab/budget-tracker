@@ -29,5 +29,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Note
-The live demo stores data in SQLite on a temporary disk, so it may reset. A production version would use PostgreSQL.
+
