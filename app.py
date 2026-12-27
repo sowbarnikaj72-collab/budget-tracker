@@ -78,4 +78,5 @@ if not df.empty:                                         # CHANGED: guard for th
     st.header("Monthly Summary")
     fig_month = px.bar(monthly_data, x="month", y="amount", color="type", barmode="group")
     fig_month.update_yaxes(tickformat=".0f")
+    fig_month.update_xaxes(type="category")
     st.plotly_chart(fig_month)
